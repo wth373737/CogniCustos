@@ -16,7 +16,7 @@ internal static class SchemaReport
     /// <summary>The markdown; <paramref name="summary"/> is one line for the console and the self-test.</summary>
     public static string Render(string? schemaSource, out string summary)
     {
-        var folder = Path.Combine(Path.GetTempPath(), "cc-schema-" + Guid.NewGuid().ToString("N")[..8]);
+        var folder = Path.Combine(AppContext.BaseDirectory, "cc-schema-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(folder);
         var file = Path.Combine(folder, "schema.db");
         try

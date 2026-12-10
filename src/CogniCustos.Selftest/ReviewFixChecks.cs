@@ -199,9 +199,26 @@ internal static partial class Program
         {
             var dir = Path.Combine(AppContext.BaseDirectory, "s8-模型-" + Guid.NewGuid().ToString("N")[..6]);
             Directory.CreateDirectory(dir);
-            // the plain-path half needs a folder whose whole path is ASCII: the program folder (aa07a1e), else the temp folder;
-            // a computer where neither is (a Chinese user name and a Chinese program folder) skips that half and says so
-            var plainDir = new[] { AppContext.BaseDirectory, Path.GetTempPath() }.FirstOrDefault(d => d.All(c => c < 128));
+            // the plain-path half needs a folder whose whole path is ASCII and that can be written:
+            // the program folder first (a Chinese program folder fails), then the temp folder (this
+            // environment may block it); when neither works the half is skipped and says so
+            static string? WritableAscii(string dir)
+            {
+                try
+                {
+                    if (!dir.All(c => c < 128)) return null;
+                    var probe = Path.Combine(dir, "probe-" + Guid.NewGuid().ToString("N")[..6] + ".tmp");
+                    File.WriteAllText(probe, "x");
+                    File.Delete(probe);
+                    return dir;
+                }
+                catch (Exception)
+                {
+                    return null;
+                }
+            }
+
+            var plainDir = WritableAscii(AppContext.BaseDirectory) ?? WritableAscii(Path.GetTempPath());
             var ascii = plainDir is null ? null : Path.Combine(plainDir, "s8-plain-" + Guid.NewGuid().ToString("N")[..6] + ".gguf");
             try
             {
