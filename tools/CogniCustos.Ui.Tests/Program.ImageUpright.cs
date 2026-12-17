@@ -48,7 +48,7 @@ internal static partial class Program
     {
         Test("image_phone_photo_is_turned_upright_by_its_jpeg_orientation", (_, _) =>
         {
-            var folder = Path.Combine(Path.GetTempPath(), "cc-ui-upright-" + Guid.NewGuid().ToString("N"));
+            var folder = Path.Combine(AppContext.BaseDirectory, "cc-ui-upright-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
             try
             {

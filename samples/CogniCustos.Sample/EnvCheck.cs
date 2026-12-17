@@ -436,7 +436,7 @@ internal static class EnvCheck
     /// <summary>FB-31 (2), test: row 13 adds the copy sentence only when MirrorPlan says a copy will be made.</summary>
     internal static (bool Ok, string Summary) PathRowTest()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "cognicustos-path-" + Guid.NewGuid().ToString("N")[..8]);
+        var folder = Path.Combine(Scratch.Root, "cognicustos-path-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(folder);
         var model = Path.Combine(folder, "builtin.gguf");
         try

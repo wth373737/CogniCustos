@@ -13,7 +13,7 @@ internal static partial class Program
     private static async Task StudyMaterialChecksAsync()
     {
         // made-up paths: nothing below reads them, except where a file is written on purpose
-        var folder = Path.Combine(Path.GetTempPath(), "cc-materials", "notes");
+        var folder = Path.Combine(Scratch.Root, "cc-materials", "notes");
         string In(params string[] parts) => Path.Combine([folder, .. parts]);
         var at = new DateTimeOffset(2026, 12, 1, 9, 0, 0, TimeSpan.Zero);
         MaterialFile Material(long id, string name, string file, int pages = 10, int hoursLater = 0, string? stored = null, string kind = "material") =>
@@ -58,7 +58,7 @@ internal static partial class Program
             var noLimit = StudyMaterials.For("ABC123 Test", [Material(1, "ABC123 Lecture 5.pdf", file, pages: 0)], [new(file, 99, 2)]);
 
             // asked when the file was elsewhere (the stored path), and again where it is found now; the case of the path does not matter
-            var stored = Path.Combine(Path.GetTempPath(), "cc-materials", "old place", "ABC123 Lecture 5.pdf");
+            var stored = Path.Combine(Scratch.Root, "cc-materials", "old place", "ABC123 Lecture 5.pdf");
             var moved = Material(1, "ABC123 Lecture 5.pdf", file, stored: stored);
             var both = StudyMaterials.For("ABC123 Test", [moved], [new(stored, 4, 2), new(file.ToUpperInvariant(), 4, 1), new(file, 6, 2)]);
             Console.WriteLine($"      most p{most[0].Page}x{most[0].Asked}, tie p{tie[0].Page}, outside p{outside[0].Page}x{outside[0].Asked}, no limit p{noLimit[0].Page}, stored+found p{both[0].Page}x{both[0].Asked}");

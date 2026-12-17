@@ -15,8 +15,8 @@ internal static partial class SelfCheck
     /// </summary>
     private static bool StartNoticeChecks()
     {
-        var mailHome = Path.Combine(Path.GetTempPath(), "cc-start-mail-" + Guid.NewGuid().ToString("N")[..6]);
-        var keyHome = Path.Combine(Path.GetTempPath(), "cc-start-key-" + Guid.NewGuid().ToString("N")[..6]);
+        var mailHome = Path.Combine(Scratch.Root, "cc-start-mail-" + Guid.NewGuid().ToString("N")[..6]);
+        var keyHome = Path.Combine(Scratch.Root, "cc-start-key-" + Guid.NewGuid().ToString("N")[..6]);
         var before = AppRuntime.StartupNotices.ToList();
         try
         {
@@ -63,7 +63,7 @@ internal static partial class SelfCheck
 
     private static bool SecretNoteChecks()
     {
-        var home = Path.Combine(Path.GetTempPath(), "cc-secret-note-" + Guid.NewGuid().ToString("N")[..6]);
+        var home = Path.Combine(Scratch.Root, "cc-secret-note-" + Guid.NewGuid().ToString("N")[..6]);
         var was = SecretBox.Protector;
         try
         {
